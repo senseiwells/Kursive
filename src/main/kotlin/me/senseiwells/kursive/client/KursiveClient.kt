@@ -1,5 +1,6 @@
 package me.senseiwells.kursive.client
 
+import com.mojang.brigadier.suggestion.SuggestionProvider
 import me.senseiwells.kursive.client.config.KursiveClientConfig
 import me.senseiwells.kursive.client.config.KursiveKeybinds
 import me.senseiwells.kursive.client.script.ClientExecutionEnvironment
@@ -11,7 +12,7 @@ import me.senseiwells.kursive.common.script.definition.resolver.PolledFileScript
 import me.senseiwells.kursive.common.script.execution.ExecutionEnvironment
 import me.senseiwells.kursive.common.script.instance.ScriptInstances
 import me.senseiwells.kursive.common.utils.ScriptFileUtils
-import net.casual.arcade.commands.registerLiteral
+import net.casual.arcade.commands.utils.registerLiteral
 import net.casual.arcade.utils.coroutine.launch
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
@@ -61,6 +62,10 @@ object KursiveClient: ClientModInitializer, CommonCommandHandler<Minecraft, Clie
 
     override fun minecraft(source: ClientCommandSource): Minecraft {
         return source.client
+    }
+
+    override fun scriptSuggestions(): SuggestionProvider<ClientCommandSource> {
+        return SuggestionProvider { _, builder -> this.scripts.suggestions(builder) }
     }
 
     fun directory(): Path {

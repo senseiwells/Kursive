@@ -5,9 +5,9 @@ import me.senseiwells.kursive.client.utils.setTooltip
 import me.senseiwells.kursive.common.script.diagnostics.FormattedDiagnostics
 import me.senseiwells.kursive.common.utils.kursive
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarrationElementOutput
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 
 class ScriptDiagnosticIcon(
@@ -17,7 +17,7 @@ class ScriptDiagnosticIcon(
         this.active = false
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         val diagnostics = this.script.getDiagnostics()
         if (diagnostics == null) {
             val icon = if (this.script.isRunning()) {
@@ -31,7 +31,7 @@ class ScriptDiagnosticIcon(
                 UNCOMPILED
             }
             graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED, icon,
+                GuiPipeline.TEXTURED, icon,
                 this.x - this.width / 2 + 2,
                 this.y - this.height / 2,
                 this.width * 2,
@@ -43,7 +43,7 @@ class ScriptDiagnosticIcon(
 
         val icon = if (diagnostics.severity == FormattedDiagnostics.Severity.Warning) WARNING else ERROR
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED, icon, this.x, this.y, this.width, this.height, this.alpha
+            GuiPipeline.TEXTURED, icon, this.x, this.y, this.width, this.height, this.alpha
         )
 
         this.setTooltip(diagnostics.component)

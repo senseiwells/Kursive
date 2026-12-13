@@ -2,7 +2,6 @@ package me.senseiwells.kursive.common
 
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.StringReader
-import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.SuggestionProvider
@@ -10,14 +9,15 @@ import me.senseiwells.kursive.common.network.payload.KursivePayloads
 import me.senseiwells.kursive.common.script.execution.ExecutionEnvironment
 import me.senseiwells.kursive.common.script.instance.ScriptInstance
 import me.senseiwells.kursive.common.script.instance.ScriptInstances
-import net.casual.arcade.commands.argument
-import net.casual.arcade.commands.literal
+import net.casual.arcade.commands.utils.argument
+import net.casual.arcade.commands.utils.literal
 import net.casual.arcade.utils.component.bold
 import net.casual.arcade.utils.component.crimson
 import net.casual.arcade.utils.component.lime
 import net.casual.arcade.utils.component.white
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.loader.api.FabricLoader
+import net.minecraft.commands.arguments.StringArgument
 import net.minecraft.network.chat.Component
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -69,20 +69,18 @@ object Kursive: ModInitializer {
         node: LiteralArgumentBuilder<S>,
         handler: CommonCommandHandler<M, S>
     ) {
-        val suggester = SuggestionProvider<S> { _, builder ->
-            handler.scripts.suggestions(builder)
-        }
+        val suggester = handler.scriptSuggestions()
         node.literal("start") {
-            argument("name", StringArgumentType.string()) {
+            argument("name", StringArgument.string()) {
                 suggests(suggester)
                 executes { startScript(it, handler, listOf()) }
-                argument("args", StringArgumentType.greedyString()) {
+                argument("args", StringArgument.greedyString()) {
                     executes { startScript(it, handler) }
                 }
             }
         }
         node.literal("stop") {
-            argument("name", StringArgumentType.string()) {
+            argument("name", StringArgument.string()) {
                 suggests(suggester)
                 executes { stopScript(it, handler) }
             }
@@ -92,9 +90,9 @@ object Kursive: ModInitializer {
     private fun <M: Any, S> startScript(
         context: CommandContext<S>,
         handler: CommonCommandHandler<M, S>,
-        args: List<String> = this.parseArgs(StringArgumentType.getString(context, "args"))
+        args: List<String> = this.parseArgs(StringArgument.getString(context, "args"))
     ): Int {
-        val name = StringArgumentType.getString(context, "name")
+        val name = StringArgument.getString(context, "name")
         val instance = handler.scripts.find(name)
         val source = context.source
         if (instance == null) {
@@ -114,7 +112,7 @@ object Kursive: ModInitializer {
     }
 
     private fun <M: Any, S> stopScript(context: CommandContext<S>, handler: CommonCommandHandler<M, S>): Int {
-        val name = StringArgumentType.getString(context, "name")
+        val name = StringArgument.getString(context, "name")
         val instance = handler.scripts.find(name)
         val source = context.source
         if (instance == null) {
@@ -171,5 +169,7 @@ object Kursive: ModInitializer {
         fun failure(source: S, component: Component)
 
         fun environment(minecraft: M, args: List<String> = listOf()): ExecutionEnvironment<M, *>
+
+        fun scriptSuggestions(): SuggestionProvider<S>
     }
 }

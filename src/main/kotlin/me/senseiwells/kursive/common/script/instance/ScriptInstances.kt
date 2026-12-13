@@ -9,7 +9,7 @@ import me.senseiwells.kursive.common.script.definition.ScriptDefinition
 import me.senseiwells.kursive.common.script.definition.resolver.ScriptDefinitionSource
 import me.senseiwells.kursive.common.script.execution.ExecutionEnvironment
 import me.senseiwells.kursive.common.script.instance.sync.ScriptSynchronizer
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.CoroutineContext
@@ -56,7 +56,7 @@ class ScriptInstances<M: Any>(
     }
 
     fun suggestions(builder: SuggestionsBuilder): CompletableFuture<Suggestions> {
-        return SharedSuggestionProvider.suggest(this.scriptsByDefinition.keys.map { "\"${it.name}\"" }, builder)
+        return SuggestionContext.suggest(this.scriptsByDefinition.keys.map { "\"${it.name}\"" }, builder)
     }
 
     fun initialize(compile: Boolean = false) {

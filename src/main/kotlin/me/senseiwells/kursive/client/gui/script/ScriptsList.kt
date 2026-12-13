@@ -55,37 +55,37 @@ abstract class ScriptsList(
         private val openButton = this.createOpenButton()
         private val downloadButton = this.createDownloadButton()
 
-        override fun extractContent(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovered: Boolean, a: Float) {
+        override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
             this.diagnosticIcon.setPosition(this.contentX - 18, this.contentYMiddle - 6)
-            this.diagnosticIcon.extractRenderState(graphics, mouseX, mouseY, a)
+            this.diagnosticIcon.extractRenderState(graphics)
 
             this.nameWidget.setPosition(this.contentX, this.contentYMiddle - 9 / 2)
-            this.nameWidget.extractRenderState(graphics, mouseX, mouseY, a)
+            this.nameWidget.extractRenderState(graphics)
 
             var buttonX = this.list.scrollBarX() - this.toggleButton.width - 10
             val buttonY = this.contentY - 2
 
             this.toggleButton.setPosition(buttonX, buttonY)
-            this.toggleButton.extractRenderState(graphics, mouseX, mouseY, a)
+            this.toggleButton.extractRenderState(graphics)
 
             buttonX -= this.compileButton.width + 5
             this.compileButton.setPosition(buttonX, buttonY)
-            this.compileButton.extractRenderState(graphics, mouseX, mouseY, a)
+            this.compileButton.extractRenderState(graphics)
 
             if (this.downloadButton != null) {
                 buttonX -= this.downloadButton.width + 5
                 this.downloadButton.setPosition(buttonX, buttonY)
-                this.downloadButton.extractRenderState(graphics, mouseX, mouseY, a)
+                this.downloadButton.extractRenderState(graphics)
             }
 
             buttonX -= this.deleteButton.width + 5
             this.deleteButton.setPosition(buttonX, buttonY)
-            this.deleteButton.extractRenderState(graphics, mouseX, mouseY, a)
+            this.deleteButton.extractRenderState(graphics)
 
             if (this.openButton != null) {
                 buttonX -= this.openButton.width + 5
                 this.openButton.setPosition(buttonX, buttonY)
-                this.openButton.extractRenderState(graphics, mouseX, mouseY, a)
+                this.openButton.extractRenderState(graphics)
             }
         }
 

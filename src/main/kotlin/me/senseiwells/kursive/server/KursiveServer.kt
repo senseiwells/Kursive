@@ -1,5 +1,6 @@
 package me.senseiwells.kursive.server
 
+import com.mojang.brigadier.suggestion.SuggestionProvider
 import me.senseiwells.kursive.common.Kursive
 import me.senseiwells.kursive.common.Kursive.CommonCommandHandler
 import me.senseiwells.kursive.common.permissions.KursivePermissions
@@ -11,7 +12,8 @@ import me.senseiwells.kursive.common.utils.checkPermission
 import me.senseiwells.kursive.server.config.KursiveServerConfig
 import me.senseiwells.kursive.server.script.ServerExecutionEnvironment
 import me.senseiwells.kursive.server.sync.ServerRemoteScriptsManager
-import net.casual.arcade.commands.registerLiteral
+import net.casual.arcade.commands.utils.registerLiteral
+import net.casual.arcade.commands.utils.requiresContext
 import net.casual.arcade.events.GlobalEventHandler
 import net.casual.arcade.events.server.ServerStartEvent
 import net.casual.arcade.events.server.ServerStopEvent
@@ -21,6 +23,7 @@ import net.casual.arcade.utils.coroutine.launch
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
 import net.minecraft.world.level.storage.LevelResource
@@ -34,7 +37,7 @@ object KursiveServer: ModInitializer, CommonCommandHandler<MinecraftServer, Comm
     override fun onInitialize() {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
             dispatcher.registerLiteral("kursive-server") {
-                requires { source -> source.checkPermission(KursivePermissions.RUN_REMOTE_SCRIPTS) }
+                requiresContext { context -> context.checkPermission(KursivePermissions.RUN_REMOTE_SCRIPTS) }
                 Kursive.registerCommonCommands(this, KursiveServer)
             }
         }
@@ -60,6 +63,10 @@ object KursiveServer: ModInitializer, CommonCommandHandler<MinecraftServer, Comm
 
     override fun minecraft(source: CommandSourceStack): MinecraftServer {
         return source.server
+    }
+
+    override fun scriptSuggestions(): SuggestionProvider<CommandSourceStack> {
+        return SuggestionProviders.serverOnly { _, _, builder -> this.scripts.suggestions(builder) }
     }
 
     fun directory(server: MinecraftServer): Path {

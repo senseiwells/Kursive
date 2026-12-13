@@ -59,10 +59,10 @@ abstract class ScriptNamingScreen(title: Component): OverlayScreen(title) {
         layout.visitWidgets(this::addRenderableWidget)
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         this.updateCreateButtonActive()
 
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+        super.extractRenderState(graphics)
     }
 
     protected abstract fun description(): Component?

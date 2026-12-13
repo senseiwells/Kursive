@@ -41,20 +41,20 @@ class UploadScriptsList(
         private val openButton = this.createOpenButton()
         private val uploadButton = ScriptUploadButton(this.parent.screen, this.definition)
 
-        override fun extractContent(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovered: Boolean, a: Float) {
+        override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
             this.nameWidget.setPosition(this.contentX, this.contentYMiddle - 9 / 2)
-            this.nameWidget.extractRenderState(graphics, mouseX, mouseY, a)
+            this.nameWidget.extractRenderState(graphics)
 
             var buttonX = this.parent.scrollBarX() - this.uploadButton.width - 10
             val buttonY = this.contentY - 2
 
             this.uploadButton.setPosition(buttonX, buttonY)
-            this.uploadButton.extractRenderState(graphics, mouseX, mouseY, a)
+            this.uploadButton.extractRenderState(graphics)
 
             if (this.openButton != null) {
                 buttonX -= this.openButton.width + 5
                 this.openButton.setPosition(buttonX, buttonY)
-                this.openButton.extractRenderState(graphics, mouseX, mouseY, a)
+                this.openButton.extractRenderState(graphics)
             }
         }
 

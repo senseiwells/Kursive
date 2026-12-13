@@ -1,10 +1,10 @@
 package me.senseiwells.kursive.client.gui.menu.widget
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.input.InputWithModifiers
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
@@ -19,14 +19,9 @@ class MenuCardWidget(
     private val sprite: Identifier,
     private val action: () -> Unit
 ): AbstractButton(x, y, width, height, message) {
-    override fun extractContents(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        a: Float
-    ) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
         graphics.fill(this.x, this.y, this.x + this.width, this.y + this.height, ARGB.black(0.25F))
-        if (this.isHoveredOrFocused) {
+        if (this.isHighlighted) {
             graphics.outline(this.x, this.y, this.width, this.height, ARGB.white(0.25F))
         }
 
@@ -35,7 +30,7 @@ class MenuCardWidget(
         val iconY = this.y + 4
         val iconAlpha = if (this.active) this.alpha else this.alpha * 0.5f
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED, this.sprite, iconX, iconY, iconSize, iconSize, iconAlpha
+            GuiPipeline.TEXTURED, this.sprite, iconX, iconY, iconSize, iconSize, iconAlpha
         )
 
         val textLeft = iconX + iconSize + 6

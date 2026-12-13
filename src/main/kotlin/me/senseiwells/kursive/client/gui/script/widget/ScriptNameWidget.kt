@@ -15,7 +15,7 @@ class ScriptNameWidget(
     font: Font,
     private val script: ScriptHandle
 ): StringWidget(Component.literal("${script.name()}.kts"), font) {
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         val metadata = this.script.getMetadata()
         if (metadata != null) {
             this.setTooltip(Component {
@@ -24,6 +24,6 @@ class ScriptNameWidget(
             })
         }
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+        super.extractWidgetRenderState(graphics)
     }
 }

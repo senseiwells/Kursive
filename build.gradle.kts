@@ -47,7 +47,7 @@ publishMods {
     file = tasks.jar.flatMap { it.archiveFile }
     changelog.set(
         """
-        - Fix not having server scripting permissions in singleplayer
+        Update to 26.4
         """.trimIndent()
     )
     type = when {

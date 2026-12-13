@@ -8,11 +8,11 @@ import net.minecraft.util.ARGB
 abstract class OverlayScreen(title: Component): Screen(title) {
     protected abstract val parent: Screen
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        this.parent.extractRenderState(graphics, 0, 0, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        this.parent.extractRenderState(graphics)
         graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), ARGB.black(120))
 
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+        super.extractRenderState(graphics)
     }
 
     override fun onClose() {
