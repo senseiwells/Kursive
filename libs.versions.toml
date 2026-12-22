@@ -47,7 +47,6 @@ kotlin-scripting-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-s
 kotlin-scripting-compiler-impl       = { module = "org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable", version.ref = "kotlin" }
 
 # Runtime
-guice                                = { module = "com.google.inject:guice"                                       , version.ref = "guice" }
 dev-auth                             = { module = "me.djtheredstoner:DevAuth-fabric"                              , version.ref = "dev-auth" }
 
 [bundles]
