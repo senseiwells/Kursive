@@ -1,4 +1,5 @@
 import me.modmuss50.mpp.ReleaseType
+import org.gradle.api.attributes.Usage
 
 plugins {
     id("kursive.common-conventions")
